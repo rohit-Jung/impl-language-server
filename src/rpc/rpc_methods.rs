@@ -1,6 +1,6 @@
 use std::{io::BufRead, sync::mpsc::Sender};
 
-pub fn handle_message(handle: &mut impl BufRead, tx: Sender<String>) {
+pub fn decode_message(handle: &mut impl BufRead, tx: Sender<String>) {
     let mut buffer = Vec::new();
 
     loop {
@@ -50,7 +50,7 @@ pub fn handle_message(handle: &mut impl BufRead, tx: Sender<String>) {
             // make buffer for content length
             let body = &buffer[headers_end..total_length];
             if let Ok(body_str) = str::from_utf8(body) {
-                tx.send(body_str.to_owned());
+                let _ = tx.send(body_str.to_owned());
             }
 
             // body.copy_from_slice();
