@@ -25,12 +25,16 @@ pub struct InitializeRequestParams {
 pub struct NewInitializeResponse {
     #[serde(flatten)]
     pub response: Response,
-    pub capabilites: Capabilites,
+    pub result: InitializeResult,
+}
+
+#[derive(Serialize, Deserialize)]
+pub struct InitializeResult {
+    pub capabilities: Capabilites,
 
     #[serde(rename = "serverInfo")]
     pub server_info: Info,
 }
-
 impl NewInitializeResponse {
     pub fn default(id: i32) -> Self {
         NewInitializeResponse {
@@ -38,14 +42,37 @@ impl NewInitializeResponse {
                 json_rpc: "2.0".into(),
                 id,
             },
-            capabilites: Capabilites {},
-            server_info: Info {
-                name: "rustlsp".into(),
-                version: "0.0".into(),
+            result: InitializeResult {
+                capabilities: Capabilites {
+                    text_document_sync: TextDocumentSyncOptions {
+                        open_close: true,
+                        change: 1,
+                    },
+                    hover_provider: true,
+                },
+                server_info: Info {
+                    name: "rustlsp".into(),
+                    version: "0.0".into(),
+                },
             },
         }
     }
 }
 
 #[derive(Serialize, Deserialize)]
-pub struct Capabilites {}
+pub struct Capabilites {
+    #[serde(rename = "textDocumentSync")]
+    text_document_sync: TextDocumentSyncOptions,
+
+    #[serde(rename = "hoverProvider")]
+    hover_provider: bool,
+}
+
+#[derive(Serialize, Deserialize)]
+pub struct TextDocumentSyncOptions {
+    #[serde(rename = "openClose")]
+    pub open_close: bool,
+
+    #[serde(rename = "change")]
+    pub change: i32,
+}
