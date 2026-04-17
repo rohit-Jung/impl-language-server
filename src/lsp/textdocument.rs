@@ -6,24 +6,24 @@ pub struct TextDocumentItem {
     /**
      * The text document's URI.
      */
-    uri: String,
+    pub uri: String,
 
     /**
      * The text document's language identifier.
      */
     #[serde(rename = "languageId")]
-    language_id: String,
+    pub language_id: String,
 
     /**
      * The version number of this document (it will increase after each
      * change, including undo/redo).
      */
-    version: u64,
+    pub version: u64,
 
     /**
      * The content of the opened text document.
      */
-    text: String,
+    pub text: String,
 }
 
 #[derive(Serialize, Deserialize)]

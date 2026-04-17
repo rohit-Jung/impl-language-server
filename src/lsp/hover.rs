@@ -27,5 +27,5 @@ pub struct HoverResponse {
 
 #[derive(Serialize, Deserialize)]
 pub struct HoverResult {
-    contents: String,
+    pub contents: String,
 }
